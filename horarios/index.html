@@ -215,6 +215,30 @@
 </style>
 <link rel="stylesheet" href="../assets/application-header.css">
 <script defer src="../assets/application-header.js"></script>
+<style>
+  .application-header .account-access {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid #39c9f2;
+    border-radius: 10px;
+    background: #39c9f2;
+    color: #07131d;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+  .application-header .account-access:hover { background: #77dff9; }
+  @media (max-width: 640px) {
+    .application-header-inner { flex-wrap: wrap; }
+    .application-actions { width: 100%; justify-content: flex-end; }
+    .application-header .account-access { margin-right: auto; padding-inline: 10px; font-size: 13px; }
+    html { scroll-padding-top: 140px; }
+  }
+</style>
 </head>
 <body>
 
@@ -268,6 +292,7 @@
       <span>Zurche Horário Escolar</span>
     </a>
     <div class="application-actions">
+      <a class="account-access" href="https://sites.google.com/view/zurche-login/entrar">Acesse sua conta</a>
       <a class="application-back" href="../index.html"><span aria-hidden="true">←</span> Voltar às aplicações</a>
       <details class="product-menu">
       <summary class="product-menu-toggle" aria-label="Menu">
