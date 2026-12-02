@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Pagamento | Zurche Horário Escolar</title>
+<style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#090b10;color:#f3f4f6;font:16px/1.5 system-ui,sans-serif}iframe{display:block;border:0;width:100%;height:100vh;height:100dvh;background:#090b10}#aviso{max-width:620px;margin:12vh auto;padding:28px;border:1px solid #303544;border-radius:18px}#aviso h1{font-size:25px}a{color:#ff8a3d}[hidden]{display:none!important}</style></head><body>
+<main id="aviso" role="status"><h1>Zurche Horário Escolar</h1><p id="mensagem">Carregando seu pagamento…</p><p><a href="https://wa.me/5511912708066" target="_blank" rel="noopener">Falar com o suporte</a></p></main>
+<iframe id="pagamento" title="Pagamento do Zurche Horário Escolar" allow="clipboard-write; payment" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+<script>
+// Endereço público da implantação existente. Não contém token do Mercado Pago.
+const APLICATIVO='https://script.google.com/macros/s/AKfycbwuechdPh6ppvy18n0EGmtKT7kgoUuewY4p_zBRJ8CdU2mGLgRKebbN7Av429ZHKvz3/exec';
+const params=new URLSearchParams(location.search),pedido=params.get('pedido')||'',teste=params.get('teste')||'';
+const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+if(!uuid.test(pedido)||(teste&&!uuid.test(teste))){document.getElementById('mensagem').textContent='Link de pagamento inválido ou incompleto. Abra o link recebido no e-mail ou pelo sistema.';}
+else{
+ const destino=new URL(APLICATIVO);destino.searchParams.set('p','pagamento');destino.searchParams.set('pedido',pedido);if(teste)destino.searchParams.set('teste',teste);
+ const frame=document.getElementById('pagamento');frame.onload=()=>{frame.hidden=false;document.getElementById('aviso').hidden=true;};frame.src=destino.href;
+}
+</script></body></html>
