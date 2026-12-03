@@ -595,7 +595,7 @@ function closeHowModal() {
 // chamadas externas, os valores acima (definidos no HTML) permanecem
 // como preço padrão exibido.
 async function carregarPrecos() {
-  const URL_GAS = "https://script.google.com/macros/s/AKfycbxNeWVb1pG3ORSYtYN4lbaxieXBXdLhkTpmFdUAkVtLH8x8itP7SotfsJEosM8aEkRr/exec?getPrecos=true";
+  const URL_GAS = "https://script.google.com/macros/s/AKfycbwuechdPh6ppvy18n0EGmtKT7kgoUuewY4p_zBRJ8CdU2mGLgRKebbN7Av429ZHKvz3/exec?getPrecos=true";
   try {
     const response = await fetch(URL_GAS);
     const precos = await response.json();
