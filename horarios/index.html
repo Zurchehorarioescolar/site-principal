@@ -447,11 +447,11 @@
     <div class="price-grid">
       <div class="price-card glass">
         <h3>Fundamental I</h3>
-        <div class="price-amount"><span class="cur">R$</span><span class="num" id="preco-fund1">450</span></div>
+        <div class="price-amount"><span class="cur">R$</span><span class="num" id="preco-fund1" style="font-size:clamp(1rem,3vw,2rem)" aria-live="polite">Consultando…</span></div>
         <p class="price-sub">valor único por turma</p>
         <div id="pix-fund1" class="pix-box hidden">
           <p class="tag">Pagamento via PIX</p>
-          <p class="disc" id="desc-fund1">10% de desconto</p>
+          <p class="disc" id="desc-fund1">Desconto no Pix</p>
           <p class="total" id="total-fund1">Calculando…</p>
         </div>
         <a href="https://sites.google.com/view/zurche-cadastro/cadastro" class="btn btn-primary" style="width:100%;">Começar Fund. I</a>
@@ -459,11 +459,11 @@
 
       <div class="price-card glass">
         <h3>Fundamental II e Médio</h3>
-        <div class="price-amount"><span class="cur">R$</span><span class="num" id="preco-fund2">650</span></div>
+        <div class="price-amount"><span class="cur">R$</span><span class="num" id="preco-fund2" style="font-size:clamp(1rem,3vw,2rem)" aria-live="polite">Consultando…</span></div>
         <p class="price-sub">valor único por turma</p>
         <div id="pix-fund2" class="pix-box hidden">
           <p class="tag">Pagamento via PIX</p>
-          <p class="disc" id="desc-fund2">10% de desconto</p>
+          <p class="disc" id="desc-fund2">Desconto no Pix</p>
           <p class="total" id="total-fund2">Calculando…</p>
         </div>
         <a href="https://sites.google.com/view/zurche-cadastro/cadastro" class="btn btn-primary" style="width:100%;">Começar Fund. II</a>
@@ -591,38 +591,48 @@ function closeHowModal() {
   setTimeout(() => modal.classList.add('hidden'), 250);
 }
 
-// Preços dinâmicos (Google Apps Script). Em ambientes que bloqueiam
-// chamadas externas, os valores acima (definidos no HTML) permanecem
-// como preço padrão exibido.
+// Exibe somente preços confirmados pela planilha, sem valores antigos de reserva.
 async function carregarPrecos() {
   const URL_GAS = "https://script.google.com/macros/s/AKfycbwuechdPh6ppvy18n0EGmtKT7kgoUuewY4p_zBRJ8CdU2mGLgRKebbN7Av429ZHKvz3/exec?getPrecos=true";
+  const moeda = n => n.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const numero = v => typeof v === 'number' ? v : (typeof v === 'string' && /^\d+(?:[.,]\d+)?$/.test(v.trim()) ? Number(v.trim().replace(',', '.')) : NaN);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
   try {
-    const response = await fetch(URL_GAS);
+    const response = await fetch(URL_GAS + '&_=' + Date.now(), {cache:'no-store', signal:controller.signal});
+    if (!response.ok) throw new Error('Consulta de preços indisponível.');
     const precos = await response.json();
-    if (!precos) return;
-
-    if (precos.fund1) {
-      const f1 = precos.fund1;
-      document.getElementById('preco-fund1').innerText = Number(f1.valor).toLocaleString('pt-BR', {minimumFractionDigits: 2});
-      if (f1.pix === 'S') {
-        const totalF1 = f1.valor * (1 - (f1.desconto / 100));
-        document.getElementById('pix-fund1').classList.remove('hidden');
-        document.getElementById('desc-fund1').innerText = f1.desconto + '% de desconto';
-        document.getElementById('total-fund1').innerText = 'Apenas R$ ' + totalF1.toLocaleString('pt-BR', {minimumFractionDigits: 2}) + ' no PIX';
+    const dados = ['fund1','fund2'].map(chave => {
+      const item = precos && precos[chave];
+      if (!item) throw new Error('Resposta de preços incompleta.');
+      const valor = numero(item.valor);
+      const pix = String(item.pix || '').trim().toUpperCase() === 'S';
+      const desconto = numero(item.desconto);
+      if (!Number.isFinite(valor) || valor <= 0 || (pix && (!Number.isFinite(desconto) || desconto < 0 || desconto >= 100))) {
+        throw new Error('Preço ou desconto inválido na resposta.');
       }
-    }
-    if (precos.fund2) {
-      const f2 = precos.fund2;
-      document.getElementById('preco-fund2').innerText = Number(f2.valor).toLocaleString('pt-BR', {minimumFractionDigits: 2});
-      if (f2.pix === 'S') {
-        const totalF2 = f2.valor * (1 - (f2.desconto / 100));
-        document.getElementById('pix-fund2').classList.remove('hidden');
-        document.getElementById('desc-fund2').innerText = f2.desconto + '% de desconto';
-        document.getElementById('total-fund2').innerText = 'Apenas R$ ' + totalF2.toLocaleString('pt-BR', {minimumFractionDigits: 2}) + ' no PIX';
+      return {chave, valor, pix, desconto};
+    });
+    dados.forEach(({chave,valor,pix,desconto}) => {
+      const campo = document.getElementById('preco-' + chave);
+      campo.style.fontSize = '';
+      campo.innerText = moeda(valor);
+      document.getElementById('pix-' + chave).classList.toggle('hidden', !pix);
+      if (pix) {
+        document.getElementById('desc-' + chave).innerText = desconto + '% de desconto';
+        document.getElementById('total-' + chave).innerText = 'Apenas R$ ' + moeda(valor * (1 - desconto / 100)) + ' por turma no PIX';
       }
-    }
+    });
   } catch (error) {
-    console.error("Erro ao carregar preços do Google:", error);
+    ['fund1','fund2'].forEach(chave => {
+      const campo = document.getElementById('preco-' + chave);
+      campo.style.fontSize = 'clamp(1rem,3vw,2rem)';
+      campo.innerText = 'Consulte o valor';
+      document.getElementById('pix-' + chave).classList.add('hidden');
+    });
+    console.error('Não foi possível consultar os preços da planilha:', error);
+  } finally {
+    clearTimeout(timer);
   }
 }
 </script>
