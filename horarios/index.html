@@ -232,11 +232,17 @@
     text-decoration: none;
   }
   .application-header .account-access:hover { background: #77dff9; }
-  @media (max-width: 640px) {
+  .application-header .tutorial-access { white-space: nowrap; }
+  @media (max-width: 800px) {
     .application-header-inner { flex-wrap: wrap; }
     .application-actions { width: 100%; justify-content: flex-end; }
-    .application-header .account-access { margin-right: auto; padding-inline: 10px; font-size: 13px; }
     html { scroll-padding-top: 140px; }
+  }
+  @media (max-width: 640px) {
+    .application-actions { flex-wrap: wrap; }
+    .application-header .account-access { margin-right: auto; padding-inline: 10px; font-size: 13px; }
+    .application-header .tutorial-access { max-width: none; font-size: 13px; }
+    html { scroll-padding-top: 200px; }
   }
 </style>
 </head>
@@ -293,6 +299,7 @@
     </a>
     <div class="application-actions">
       <a class="account-access" href="https://sites.google.com/view/zurche-login/entrar">Acesse sua conta</a>
+      <a class="application-back tutorial-access" href="https://youtu.be/BNqw7Ej0hkU" target="_blank" rel="noopener noreferrer" aria-label="Vídeo tutorial (abre em nova aba)"><span aria-hidden="true">▶</span> Vídeo tutorial</a>
       <a class="application-back" href="../index.html"><span aria-hidden="true">←</span> Voltar às aplicações</a>
       <details class="product-menu">
       <summary class="product-menu-toggle" aria-label="Menu">
