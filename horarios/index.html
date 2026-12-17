@@ -422,7 +422,7 @@
       <h2>Veja o Zurche na prática</h2>
       <p>Um tutorial curto mostrando como é rápido gerar a grade de horários da sua escola.</p>
     </div>
-    <a href="https://youtu.be/k0OYgBmdcdM" target="_blank" rel="noopener noreferrer" class="video-frame">
+    <a href="https://youtu.be/BNqw7Ej0hkU" target="_blank" rel="noopener noreferrer" class="video-frame">
       <span class="video-preview">
         <img src="zurche-video.png" width="1280" height="720" loading="lazy" decoding="async" alt="">
         <span class="video-play" aria-hidden="true"></span>
@@ -485,13 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (warning) warning.classList.remove('hidden');
   }
 
-  // POPUP 1: entrada automática
-  if (!localStorage.getItem('zurche_popup_visto')) {
-    const modal = document.getElementById('welcome-modal');
-    const content = document.getElementById('modal-content');
-    modal.classList.remove('hidden');
-    setTimeout(() => content.classList.add('open'), 50);
-  }
+  // O aviso da campanha escolhe entre promoção e boas-vindas.
 
   // shuffle animation dos blocos
   const gridContainer = document.getElementById('shuffle-grid');
@@ -567,6 +561,8 @@ function handleHowItWorks() {
   if (secao) secao.scrollIntoView({ behavior: 'smooth' });
 }
 
+window.zurcheAbrirBoasVindas=function(){try{if(localStorage.getItem('zurche_popup_visto'))return;}catch(e){}document.getElementById('welcome-modal').classList.remove('hidden');setTimeout(()=>document.getElementById('modal-content').classList.add('open'),50);};
+
 function closeWelcomeModal() {
   const modal = document.getElementById('welcome-modal');
   const content = document.getElementById('modal-content');
@@ -637,5 +633,6 @@ async function carregarPrecos() {
 }
 </script>
 
+<script defer src="campanha.js?v=20261214-3"></script>
 </body>
 </html>
