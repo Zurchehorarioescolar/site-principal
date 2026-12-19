@@ -245,6 +245,47 @@
     html { scroll-padding-top: 200px; }
   }
 </style>
+<style>
+/* Oferta da campanha no site público. Os estilos não afetam o sistema após login. */
+#zc-camp-header[hidden],#zc-camp-resumo[hidden]{display:none!important}
+.application-header .zc-camp-header-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #f97316;border-radius:10px;background:#ea580c;color:#fff;font:inherit;font-weight:750;text-align:center;text-decoration:none;line-height:1.3;cursor:pointer}
+.application-header .zc-camp-header-button:hover{background:#c2410c;border-color:#fb923c}
+.application-header .zc-camp-header-button:disabled{opacity:.65;cursor:wait}
+.application-header .zc-camp-header-button:focus-visible{outline:2px solid #fdba74;outline-offset:3px}
+.zc-camp-resumo{margin:0 0 22px;padding:16px 18px;border:1px solid #9a4516;border-radius:14px;background:#301a0d;color:#fed7aa;line-height:1.5;font-size:15px;text-align:left}
+.zc-camp-resumo strong{display:block;margin-bottom:5px;color:#fff;font-size:18px}
+.zc-camp-resumo p{margin:0;color:#fed7aa}
+.zc-camp-dialog{width:calc(100% - 40px);max-width:940px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);box-sizing:border-box;overflow:hidden;padding:0;border:1px solid #8f4a23;border-radius:22px;background:#18181b;color:#fafafa;font:16px/1.5 system-ui,sans-serif;box-shadow:0 24px 80px #0009}
+.zc-camp-dialog[open]{display:flex;flex-direction:column}
+.zc-camp-dialog::backdrop{background:#000c;backdrop-filter:blur(5px)}
+.zc-camp-dialog *{box-sizing:border-box}
+.zc-camp-heading{flex:0 0 auto;position:relative;padding:24px 76px 18px 28px;border-bottom:1px solid #53301e;text-align:left}
+.zc-camp-heading small{display:block;color:#fdba74;font-weight:750;font-size:12px;letter-spacing:.08em}
+.zc-camp-heading h2{font:800 30px/1.15 system-ui,sans-serif;margin:8px 0 0;color:#fff}
+.zc-camp-close{position:absolute;right:18px;top:18px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #52525b;border-radius:50%;background:#27272a;color:#fff;font:24px/1 system-ui,sans-serif;cursor:pointer}
+.zc-camp-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 28px;text-align:left}
+.zc-camp-content{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start}
+.zc-camp-dialog p{margin:0 0 14px;color:#d4d4d8}
+.zc-camp-dialog strong{color:#fff}
+.zc-camp-lead{font-size:19px;line-height:1.45}
+.zc-camp-steps{margin:0 0 18px;padding-left:22px;color:#e4e4e7}
+.zc-camp-steps li{padding-left:3px;margin-bottom:10px}
+.zc-camp-details{padding:18px;background:#27211c;border:1px solid #70401f;border-radius:14px;font-size:14px}
+.zc-camp-message{display:inline-block;padding:5px 10px;border:1px solid #8f4a23;border-radius:8px;color:#fed7aa;font-weight:750;white-space:normal}
+.zc-camp-contacts{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.zc-camp-contacts a{color:#fdba74;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.zc-camp-dialog .zc-camp-mobile{display:none}
+.zc-camp-actions{flex:0 0 auto;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;padding:16px 28px;background:#18181b;border-top:1px solid #53301e}
+.zc-camp-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:10px;font:750 15px/1.3 system-ui,sans-serif;text-align:center;text-decoration:none}
+.zc-camp-primary{background:#ea580c;color:#fff;border:1px solid #f97316}
+.zc-camp-primary:hover{background:#c2410c}
+.zc-camp-secondary{background:#27272a;color:#fff;border:1px solid #52525b}
+.zc-camp-dialog a:focus-visible,.zc-camp-dialog button:focus-visible{outline:3px solid #fdba74;outline-offset:3px}
+@media(max-width:1100px){.application-header.zc-camp-header-active .application-header-inner{flex-wrap:wrap}.application-header.zc-camp-header-active .application-actions{width:100%;justify-content:flex-end;flex-wrap:wrap}}
+@media(max-width:760px){.zc-camp-dialog{width:calc(100% - 20px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);font-size:15px;border-radius:16px}.zc-camp-heading{padding:18px 68px 14px 20px}.zc-camp-heading h2{font-size:25px}.zc-camp-close{right:12px;top:12px}.zc-camp-body{padding:18px 20px}.zc-camp-content{grid-template-columns:minmax(0,1fr);gap:10px}.zc-camp-dialog .zc-camp-mobile{display:block;border:1px solid #79602c;background:#2d281b;color:#fef3c7;padding:12px 14px;border-radius:12px;margin-bottom:18px;font-size:14px;line-height:1.45}.zc-camp-actions{padding:14px 20px}.zc-camp-actions a{flex:1 1 180px}.zc-camp-lead{font-size:18px}}
+@media(max-width:700px){.application-header.zc-camp-header-active .application-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 44px;gap:8px;align-items:stretch}.application-header.zc-camp-header-active .account-access{grid-column:1;grid-row:1;margin:0;padding:8px;font-size:13px}.application-header.zc-camp-header-active #zc-camp-header{grid-column:2/4;grid-row:1;min-width:0;padding:8px;font-size:13px;white-space:normal}.application-header.zc-camp-header-active .tutorial-access{grid-column:1;grid-row:2;max-width:none;padding:6px;font-size:12px;white-space:normal}.application-header.zc-camp-header-active .application-back:not(.tutorial-access){grid-column:2;grid-row:2;max-width:none;font-size:12px;padding:6px}.application-header.zc-camp-header-active .product-menu{grid-column:3;grid-row:2;align-self:center}.zc-camp-resumo{padding:14px;font-size:14px}.zc-camp-resumo strong{font-size:17px}}
+
+</style>
 </head>
 <body>
 
@@ -299,6 +340,7 @@
     </a>
     <div class="application-actions">
       <a class="account-access" href="https://sites.google.com/view/zurche-login/entrar">Acesse sua conta</a>
+      <button id="zc-camp-header" class="zc-camp-header-button" type="button" aria-haspopup="dialog" aria-controls="zc-camp-modal" aria-expanded="false" hidden>Quero a minha primeira versão grátis</button>
       <a class="application-back tutorial-access" href="https://youtu.be/BNqw7Ej0hkU" target="_blank" rel="noopener noreferrer" aria-label="Vídeo tutorial (abre em nova aba)"><span aria-hidden="true">▶</span> Vídeo tutorial</a>
       <a class="application-back" href="../index.html"><span aria-hidden="true">←</span> Voltar às aplicações</a>
       <details class="product-menu">
@@ -328,6 +370,10 @@
       <div class="eyebrow"><span class="dot"></span>Usado por escolas de fundamental e médio pelo Brasil</div>
       <h1 class="headline">Cansado de montar o <em>horário escolar</em> na mão?</h1>
       <p class="lede">O Zurche usa lógica algorítmica para resolver conflitos de grade em segundos — sem janelas, sem erro manual. Tudo on-line, e sem custo até o horário ficar pronto.</p>
+      <div id="zc-camp-resumo" class="zc-camp-resumo" hidden>
+        <strong>Primeira versão grátis em PDF</strong>
+        <p>Cadastre sua escola, preencha os dados e solicite a Versão 1 do horário de cada turno. Conheça as condições no botão acima.</p>
+      </div>
       <div class="cta-row">
         <a href="https://sites.google.com/view/zurche-cadastro/cadastro" class="btn btn-primary">Cadastre sua escola</a>
         <button onclick="handleHowItWorks()" class="btn btn-ghost">Como funciona?</button>
@@ -640,6 +686,6 @@ async function carregarPrecos() {
 }
 </script>
 
-<script defer src="campanha.js?v=20261214-3"></script>
+<script defer src="campanha.js?v=oferta-v4"></script>
 </body>
 </html>
